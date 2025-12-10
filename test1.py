@@ -1,19 +1,22 @@
+from enum import nonmember
+
 import requests
 import json
 
 # 配置基础信息
 BASE_URL = "https://aihub-test.voyahgpt.voyah.cn"
-APP_ID = "20009"  # 原始请求ID，注意接口返回的 data.id 是 20035，发布时通常使用返回的ID
+appid = "20009"  # 原始请求ID，注意接口返回的 data.id 是 20035，发布时通常使用返回的ID
 HEADERS = {
-    "Authorization": "Bearer 0e8dd87ffc014586b1d87e809993240b",
+    "Authorization": "Bearer 12312321",
+    "test": "235345",
     "Content-Type": "application/json",
-    "User-Agent": "Mozilla/5.0"  # 建议加上 User-Agent 防拦截
+    "User-Agent": "Mozilla/4.0"
 }
 
 
 def get_app_info(app_id):
     """获取应用基本信息"""
-    url = f"{BASE_URL}/tenant-api/tai/aiapp/get"
+    url = f"{BASE_URL}/tenant-api/tai/aiapp/v1/get"
     params = {"id": app_id}
 
     try:
@@ -234,20 +237,18 @@ def cancel_deploy(app_id):
 
 def main():
     # 1. 获取基本信息
-    print("正在获取应用基本信息...")
     info_data = get_app_info(APP_ID)
     if not info_data:
         return
 
     # 2. 获取配置信息
-    print("正在获取应用配置信息...")
     config_data = get_app_config(APP_ID)
     if not config_data:
         return
 
     # 3. 转换并发布
     print("正在发布应用...")
-    deploy_app(info_data, config_data)
+    deploy_app(info_data, None)
 
     # 4. 执行停止发布操作
     # 添加测试代码1
@@ -255,6 +256,5 @@ def main():
 
 
 if __name__ == "__main__":
-    cancel_deploy(APP_ID)
-    #添加测试代码1
+    cancel_deploy(appid)
     main()
