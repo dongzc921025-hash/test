@@ -409,6 +409,6 @@ if __name__ == "__main__":
     # BASE_URL = "https://smartvision.dcclouds.com/"
     # USER_INFO = [{"name":"pod3","id":["6370"],"password":"Pod_3*"}]
     #防止批量部署内存溢出，进行部署间隔
-    sleepTime = 5
+    sleepTime = 10
     #1：部署，2：停止发布，3：校验应用发布是否正常
     auto_deploy(userInfo,"3")
