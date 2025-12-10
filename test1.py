@@ -210,9 +210,12 @@ def cancel_deploy(app_id):
     params = {"id": app_id}
 
     try:
-        print(f"正在停止发布应用 (App ID: {app_id})...")
+        print(f"正在停 #添加测试代码1止发布应用 (App ID: {app_id})...")
         # 虽然是 POST 请求，但参数是在 URL 中的，所以用 params
         response = requests.post(url, headers=HEADERS, params=params)
+
+
+
 
         print(f"停止发布响应状态码: {response.status_code}")
 
@@ -226,7 +229,7 @@ def cancel_deploy(app_id):
             return False
 
     except Exception as e:
-        print(f"停止发布请求异常: {e}")
+        print(f"停 #添加测试代码1止发布请求异常: {e}")
         return False
 
 def main():
@@ -247,9 +250,11 @@ def main():
     deploy_app(info_data, config_data)
 
     # 4. 执行停止发布操作
+    # 添加测试代码1
     #cancel_deploy(APP_ID)
 
 
 if __name__ == "__main__":
     cancel_deploy(APP_ID)
+    #添加测试代码1
     main()
